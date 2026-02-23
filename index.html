@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Calendar 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0b0d11;
+  --surface:   #13161d;
+  --surface2:  #1c2030;
+  --border:    #252a38;
+  --border2:   #303650;
+  --text:      #e8eaf2;
+  --text2:     #8892a4;
+  --text3:     #4a5268;
+  --accent:    #4f8ef7;
+  --accent2:   #7c5cfa;
+  --today:     #f43f5e;
+
+  /* Brand colors */
+  --ls-primary:   #00ee7e;
+  --ls-secondary: #00ee7e;
+  --ls-glow:      rgba(0,238,126,0.18);
+  --ls-bg:        rgba(0,238,126,0.06);
+  --rp-primary:   #6b7ff0;
+  --rp-secondary: #8b99f5;
+  --rp-glow:      rgba(107,127,240,0.25);
+  --rp-bg:        rgba(107,127,240,0.1);
+}
+
+[data-theme="light"] {
+  --bg:        #f1f3f8;
+  --surface:   #ffffff;
+  --surface2:  #f7f8fc;
+  --border:    #e2e5ef;
+  --border2:   #cdd2e2;
+  --text:      #1a1f2e;
+  --text2:     #4b5675;
+  --text3:     #9aa0b8;
+  --ls-bg:     rgba(0,238,126,0.07);
+  --rp-primary:   #232174;
+  --rp-secondary: #3730a3;
+  --rp-glow:      rgba(35,33,116,0.25);
+  --rp-bg:        rgba(35,33,116,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ──────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.1rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+}
+
+.logo-group { display:flex; align-items:baseline; gap:0.75rem; }
+
+.logo-title {
+  font-family: 'Lato', sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.logo-year {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text3);
+  letter-spacing: 0.12em;
+}
+
+.header-sep { width:1px; height:28px; background:var(--border); }
+
+/* Zoom buttons */
+.zoom-group { display:flex; gap:3px; background:var(--bg); border-radius:10px; padding:3px; }
+
+.zoom-btn {
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.04em;
+}
+
+.zoom-btn:hover { color: var(--text); }
+.zoom-btn.active { background: var(--surface2); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+
+/* Nav group */
+.nav-group { display:flex; align-items:center; gap:0.5rem; margin-left:auto; }
+
+.nav-btn {
+  width:32px; height:32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text2);
+  font-size: 1rem;
+  cursor: pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition: all 0.15s;
+}
+
+.nav-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+.period-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 130px;
+  text-align: center;
+}
+
+.today-btn {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text2);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.03em;
+}
+
+.today-btn:hover { border-color:var(--today); color:var(--today); }
+
+/* Add btn */
+.add-campaign-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1.1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.add-campaign-btn:hover { transform:translateY(-1px); box-shadow: 0 6px 20px rgba(79,142,247,0.32); }
+
+/* Theme toggle */
+.theme-btn {
+  width:auto; height:32px; padding: 0 0.75rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  cursor: pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 0.95rem;
+  transition: all 0.15s;
+}
+
+.theme-btn:hover { border-color:var(--border2); }
+
+/* ── BRAND LEGEND ────────────────────────── */
+.brand-legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  cursor: default;
+  transition: all 0.15s;
+}
+
+.brand-pill.ls { background: var(--ls-bg); color: var(--ls-primary); border: 1px solid rgba(0,238,126,0.25); }
+.brand-pill.rp { background: var(--rp-bg); color: var(--rp-primary); border: 1px solid rgba(107,127,240,0.3); }
+
+.brand-dot { width:8px; height:8px; border-radius:50%; }
+.brand-dot.ls { background: var(--ls-primary); }
+.brand-dot.rp { background: var(--rp-primary); }
+
+.legend-count {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.legend-sep { flex:1; }
+
+.today-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text3);
+  font-size: 0.78rem;
+}
+
+.today-dot { width:7px; height:7px; border-radius:50%; background:var(--today); box-shadow:0 0 6px rgba(244,63,94,0.6); animation: pulse-today 2s infinite; }
+
+@keyframes pulse-today {
+  0%,100% { box-shadow: 0 0 6px rgba(244,63,94,0.5); }
+  50% { box-shadow: 0 0 14px rgba(244,63,94,0.9); }
+}
+
+/* ── CALENDAR AREA ─────────────────────── */
+.cal-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 110px);
+  overflow: hidden;
+}
+
+.cal-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  flex: 1;
+  position: relative;
+}
+
+.cal-scroll::-webkit-scrollbar { width:6px; height:6px; }
+.cal-scroll::-webkit-scrollbar-track { background: var(--bg); }
+.cal-scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius:3px; }
+.cal-scroll::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+.cal-inner {
+  min-height: 100%;
+}
+
+/* Date header — scrolls horizontally in sync */
+.cal-header-area {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  overflow-x: hidden;
+}
+
+.cal-months-row {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-month-cell {
+  flex-shrink: 0;
+  padding: 0.45rem 0.75rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+
+.cal-month-cell.current-month { color: var(--accent); }
+
+.cal-days-row { display: flex; }
+
+.cal-day-cell {
+  flex-shrink: 0;
+  padding: 0.35rem 0.2rem;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text3);
+  border-right: 1px solid var(--border);
+  line-height: 1.2;
+}
+
+.cal-day-cell.weekend { color: var(--text2); }
+.cal-day-cell.today-day {
+  color: var(--today) !important;
+  font-weight: 700;
+  position: relative;
+}
+.cal-day-cell.today-day::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--today);
+}
+
+/* ── BRAND SECTIONS ───────────────────── */
+.cal-body-area {
+  position: relative;
+}
+
+.brand-section {
+  position: relative;
+  border-bottom: 2px solid var(--border);
+}
+
+.brand-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  width: 100%;
+}
+
+.brand-section-icon {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.brand-section.ls .brand-section-icon {
+  background: var(--ls-bg);
+  color: var(--ls-primary);
+  border: 1px solid rgba(0,238,126,0.3);
+}
+
+.brand-section.rp .brand-section-icon {
+  background: var(--rp-bg);
+  color: var(--rp-primary);
+  border: 1px solid rgba(107,127,240,0.35);
+}
+
+.brand-section-name {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.brand-section.ls .brand-section-name { color: var(--ls-primary); }
+.brand-section.rp .brand-section-name { color: var(--rp-primary); }
+
+.brand-section-count {
+  font-size: 0.72rem;
+  color: var(--text3);
+  font-weight: 500;
+}
+
+.brand-section-add {
+  margin-left: auto;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid;
+  background: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.brand-section.ls .brand-section-add { border-color: rgba(0,238,126,0.35); color: var(--ls-primary); }
+.brand-section.ls .brand-section-add:hover { background: var(--ls-bg); }
+.brand-section.rp .brand-section-add { border-color: rgba(107,127,240,0.45); color: var(--rp-primary); }
+.brand-section.rp .brand-section-add:hover { background: var(--rp-bg); }
+
+/* Lanes container */
+.cal-lanes-wrap {
+  position: relative;
+  overflow-x: auto;
+}
+.cal-lanes-wrap::-webkit-scrollbar { height:0; }
+
+.cal-lanes {
+  position: relative;
+  min-height: 10px;
+}
+
+/* BG striped columns */
+.cal-bg-cols {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Today line */
+.today-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--today);
+  opacity: 0.45;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.today-line::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--today);
+  opacity: 0.9;
+}
+
+/* Campaign bar */
+.campaign-bar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+  cursor: grab;
+  user-select: none;
+  z-index: 5;
+  transition: box-shadow 0.15s, transform 0.1s;
+  overflow: visible;
+}
+
+.campaign-bar:hover { z-index: 15; }
+.campaign-bar:active { cursor: grabbing; }
+
+.campaign-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.campaign-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: inherit;
+  opacity: 0.15;
+}
+
+.campaign-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-family: 'Lato', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.campaign-duration {
+  font-size: 0.64rem;
+  font-weight: 500;
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  margin-left: 6px;
+  pointer-events: none;
+}
+
+.campaign-bar-actions {
+  display: none;
+  gap: 3px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.campaign-bar:hover .campaign-bar-actions { display: flex; }
+
+.campaign-bar-action {
+  width: 20px; height: 20px;
+  border: none; border-radius: 4px;
+  background: rgba(255,255,255,0.22);
+  color: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition: background 0.12s;
+}
+
+.campaign-bar-action:hover { background: rgba(255,255,255,0.4); }
+
+/* Resize handles */
+.resize-handle {
+  position: absolute;
+  top: 2px; bottom: 2px;
+  width: 7px;
+  cursor: ew-resize;
+  z-index: 20;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background: rgba(255,255,255,0.4);
+}
+
+.campaign-bar:hover .resize-handle { opacity: 1; }
+.resize-handle.left { left: 2px; }
+.resize-handle.right { right: 2px; }
+
+/* Empty section hint */
+.empty-hint {
+  padding: 1.25rem 1.5rem;
+  color: var(--text3);
+  font-size: 0.8rem;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* ── MODAL ───────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideUp { from { opacity:0; transform:translateY(24px) scale(0.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  padding: 2rem;
+  width: 440px;
+  max-width: 95vw;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.45);
+  animation: slideUp 0.22s ease-out;
+}
+
+.modal-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-brand-tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+}
+
+.modal-field { margin-bottom: 1rem; }
+
+.modal-field label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 0.4rem;
+}
+
+.modal-field input[type="text"],
+.modal-field input[type="date"],
+.modal-field select,
+.modal-field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid var(--border2);
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.15s;
+}
+
+.modal-field input:focus,
+.modal-field select:focus,
+.modal-field textarea:focus { outline: none; border-color: var(--accent); }
+
+.modal-field textarea { min-height: 70px; resize: vertical; }
+
+.modal-field select option { background: var(--surface2); color: var(--text); }
+
+.date-row { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+
+/* Color picker */
+.color-palette { display:flex; flex-wrap:wrap; gap:7px; }
+.color-swatch {
+  width:30px; height:30px; border-radius:7px; cursor:pointer;
+  border: 2.5px solid transparent;
+  transition: all 0.15s;
+  position: relative;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.selected { border-color: white; transform: scale(1.1); box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+.color-swatch.selected::after { content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:800; }
+
+/* Brand selector tabs */
+.brand-tabs { display:flex; gap:0.5rem; }
+.brand-tab {
+  flex:1; padding:0.6rem; border-radius:9px; border: 1.5px solid var(--border2);
+  background: none; cursor:pointer; font-family:'Lato',sans-serif;
+  font-size:0.82rem; font-weight:600; color:var(--text2);
+  display:flex; align-items:center; justify-content:center; gap:0.4rem;
+  transition: all 0.15s;
+}
+.brand-tab.ls.active { background: var(--ls-bg); border-color: rgba(0,238,126,0.4); color: var(--ls-primary); }
+.brand-tab.rp.active { background: var(--rp-bg); border-color: rgba(107,127,240,0.5); color: var(--rp-primary); }
+.brand-tab:not(.active):hover { border-color: var(--border2); color: var(--text); }
+
+
+/* Modal actions */
+.modal-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn-delete {
+  margin-right: auto;
+  padding: 0.58rem 1rem;
+  border: 1.5px solid rgba(244,63,94,0.35);
+  border-radius: 9px;
+  background: none;
+  color: var(--today);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-delete:hover { background: rgba(244,63,94,0.1); }
+
+.btn-cancel {
+  padding: 0.58rem 1.1rem;
+  border: 1.5px solid var(--border2);
+  border-radius: 9px;
+  background: none;
+  color: var(--text2);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-cancel:hover { border-color: var(--text2); color: var(--text); }
+
+.btn-save {
+  padding: 0.58rem 1.4rem;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-save:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79,142,247,0.3); }
+
+/* ── DRAG GHOST ──────────────────────── */
+.drag-ghost-bar {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 7px;
+  opacity: 0.88;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  transform: rotate(0.8deg) scale(1.02);
+}
+
+/* ── TOOLTIP ─────────────────────────── */
+.cal-tooltip {
+  position: fixed;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 9px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text);
+  pointer-events: none;
+  z-index: 9000;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  max-width: 200px;
+  animation: fadeIn 0.15s;
+}
+
+.cal-tooltip-name { font-weight: 700; font-family:'Lato',sans-serif; margin-bottom:0.2rem; }
+.cal-tooltip-dates { color: var(--text2); font-size: 0.72rem; }
+.cal-tooltip-type { margin-top:0.3rem; font-size:0.7rem; opacity:0.7; }
+
+/* Loading spinner */
+@keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+
+.loading-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem;
+  color: var(--text3);
+  font-size: 0.9rem;
+}
+
+/* ── MINI STATS BAR ───────────────────── */
+.stats-bar {
+  display: flex;
+  gap: 2rem;
+  padding: 0.55rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.74rem;
+  color: var(--text3);
+  flex-wrap: wrap;
+}
+
+.stat-item { display:flex; align-items:center; gap:0.4rem; }
+.stat-num { font-family:'Lato',sans-serif; font-weight:700; font-size:0.85rem; color:var(--text); }
+.stat-num.ls { color:var(--ls-primary); }
+.stat-num.rp { color:var(--rp-primary); }
+
+/* ── LOGIN SCREEN ─────────────────────────── */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0;
+}
+
+.login-screen.hidden {
+  display: none;
+}
+
+.login-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.4;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.login-title {
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text3);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.login-options {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.login-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 2rem 2.5rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--border2);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.22s;
+  min-width: 160px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-option::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.22s;
+  border-radius: 18px;
+}
+
+.login-option.ls::before { background: radial-gradient(circle at 50% 0%, rgba(0,238,126,0.12), transparent 70%); }
+.login-option.rp::before { background: radial-gradient(circle at 50% 0%, rgba(107,127,240,0.15), transparent 70%); }
+.login-option.all::before { background: radial-gradient(circle at 50% 0%, rgba(79,142,247,0.12), transparent 70%); }
+
+.login-option:hover { transform: translateY(-4px); }
+.login-option:hover::before { opacity: 1; }
+
+.login-option.ls:hover { border-color: var(--ls-primary); box-shadow: 0 16px 40px rgba(0,238,126,0.15); }
+.login-option.rp:hover { border-color: var(--rp-primary); box-shadow: 0 16px 40px rgba(107,127,240,0.2); }
+.login-option.all:hover { border-color: var(--accent); box-shadow: 0 16px 40px rgba(79,142,247,0.18); }
+
+.login-option-badge {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.login-option.ls .login-option-badge { background: rgba(0,238,126,0.12); color: var(--ls-primary); border: 1.5px solid rgba(0,238,126,0.3); }
+.login-option.rp .login-option-badge { background: rgba(107,127,240,0.12); color: var(--rp-primary); border: 1.5px solid rgba(107,127,240,0.35); }
+.login-option.all .login-option-badge { background: rgba(79,142,247,0.12); color: var(--accent); border: 1.5px solid rgba(79,142,247,0.3); font-size: 1.3rem; }
+
+.login-option-name {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+.login-option-desc {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.73rem;
+  color: var(--text3);
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.login-footer {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  color: var(--text3);
+  margin-top: 1rem;
+  letter-spacing: 0.03em;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-bg-grid"></div>
+  <div class="login-card">
+    <div>
+      <div class="login-title">Social Calendar 2026</div>
+      <div class="login-subtitle">Select your workspace to continue</div>
+    </div>
+    <div class="login-options">
+      <div class="login-option ls" onclick="enterApp('ls')">
+        <div class="login-option-badge">LS</div>
+        <div class="login-option-name">Lonestar</div>
+        <div class="login-option-desc">View Lonestar<br>campaigns only</div>
+      </div>
+      <div class="login-option all" onclick="enterApp('all')">
+        <div class="login-option-badge">⊕</div>
+        <div class="login-option-name">All Brands</div>
+        <div class="login-option-desc">View all campaigns<br>together</div>
+      </div>
+      <div class="login-option rp" onclick="enterApp('rp')">
+        <div class="login-option-badge">RP</div>
+        <div class="login-option-name">Realprize</div>
+        <div class="login-option-desc">View Realprize<br>campaigns only</div>
+      </div>
+    </div>
+    <div class="login-footer">Social Calendar · 2026</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-group">
+    <span class="logo-title">Social Calendar</span>
+    <span class="logo-year">2026</span>
+  </div>
+  <div class="header-sep"></div>
+
+  <div class="zoom-group">
+    <button class="zoom-btn" onclick="setZoom('year')">Year</button>
+    <button class="zoom-btn active" onclick="setZoom('quarter')">Quarter</button>
+    <button class="zoom-btn" onclick="setZoom('month')">Month</button>
+    <button class="zoom-btn" onclick="setZoom('week')">Week</button>
+  </div>
+
+  <div class="nav-group">
+    <button class="nav-btn" onclick="calNav(-1)">‹</button>
+    <div class="period-label" id="periodLabel">—</div>
+    <button class="nav-btn" onclick="calNav(1)">›</button>
+    <button class="today-btn" onclick="calGoToday()">Today</button>
+  </div>
+
+  <button class="add-campaign-btn" onclick="openModal(null, null)">
+    + New Campaign
+  </button>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">Dark</button>
+  <button class="theme-btn" onclick="switchWorkspace()" title="Switch workspace" style="font-size:0.72rem;letter-spacing:0.06em;white-space:nowrap;">Switch</button>
+</div>
+
+<!-- BRAND LEGEND + STATS -->
+<div class="brand-legend">
+  <div class="brand-pill ls">
+    <div class="brand-dot ls"></div>
+    <span>Lonestar</span>
+    <span class="legend-count" id="lsCount">0</span>
+  </div>
+  <div class="brand-pill rp">
+    <div class="brand-dot rp"></div>
+    <span>Realprize</span>
+    <span class="legend-count" id="rpCount">0</span>
+  </div>
+  <div class="legend-sep"></div>
+  <div class="today-badge">
+    <div class="today-dot"></div>
+    <span id="todayLabel">—</span>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="cal-wrapper">
+  <div class="cal-scroll" id="calScroll">
+    <div class="cal-inner" id="calInner">
+      <div class="cal-header-area" id="calHeaderArea">
+        <div class="cal-months-row" id="calMonths"></div>
+        <div class="cal-days-row" id="calDays"></div>
+      </div>
+      <div class="cal-body-area" id="calBody">
+        <div class="loading-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          Connecting to Firebase…
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLTIP -->
+<div class="cal-tooltip" id="tooltip" style="display:none;"></div>
+
+<!-- MODAL -->
+<div id="modalOverlay" style="display:none;">
+  <div class="overlay" onclick="handleOverlayClick(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">
+        <span id="modalTitleText">New Campaign</span>
+        <span class="modal-brand-tag" id="modalBrandTag"></span>
+      </div>
+
+      <div class="modal-field">
+        <label>Brand</label>
+        <div class="brand-tabs">
+          <button class="brand-tab ls active" onclick="selectBrandTab('ls',this)">Lonestar</button>
+          <button class="brand-tab rp" onclick="selectBrandTab('rp',this)">Realprize</button>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label>Campaign Name</label>
+        <input type="text" id="mName" placeholder="e.g. Summer Promo Launch">
+      </div>
+
+      <div class="modal-field date-row">
+        <div>
+          <label>Start Date</label>
+          <input type="date" id="mStart" min="2026-01-01" max="2026-12-31">
+        </div>
+        <div>
+          <label>End Date</label>
+          <input type="date" id="mEnd" min="2026-01-01" max="2026-12-31">
+        </div>
+      </div>
+
+
+
+      <div class="modal-field">
+        <label>Notes (optional)</label>
+        <textarea id="mNotes" placeholder="Brief notes about this campaign…"></textarea>
+      </div>
+
+      <div class="modal-field">
+        <label>Color</label>
+        <div class="color-palette" id="colorPalette"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-delete" id="deleteBtn" onclick="deleteCampaign()" style="display:none;">Delete</button>
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveCampaign()">Save Campaign</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const cfg = {
+    apiKey: "AIzaSyAv3_N2kuSUIJznHqoMmCTb5kI-hpXw8yk",
+    authDomain: "social-calendar-2026.firebaseapp.com",
+    projectId: "social-calendar-2026",
+    storageBucket: "social-calendar-2026.firebasestorage.app",
+    messagingSenderId: "948011077568",
+    appId: "1:948011077568:web:ff569703a8420065ba4225"
+  };
+
+  const app = initializeApp(cfg);
+  const db  = getFirestore(app);
+  const REF = doc(db, 'social-calendar', 'campaigns');
+
+  window._saveCampaigns = async (data) => {
+    try { await setDoc(REF, { campaigns: data }); } catch(e) { console.error(e); }
+  };
+
+  onSnapshot(REF, snap => {
+    window._campaigns = snap.exists() ? (snap.data().campaigns || []) : [];
+    if (typeof window._onData === 'function') window._onData();
+  }, err => console.error(err));
+</script>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════ */
+const BRANDS = {
+  ls: { name:'Lonestar',  icon:'LS', primary:'#00ee7e', colors:['#00ee7e','#00cc6a','#00aa58','#34d399','#6ee7b7','#a7f3d0','#10b981','#059669','#047857'] },
+  rp: { name:'Realprize', icon:'RP', primary:'#6b7ff0', colors:['#232174','#2d27a0','#3730a3','#4338ca','#4f46e5','#6b7ff0','#312e9e','#3b35b8','#1a1870'] },
+};
+
+
+
+const SHARED_COLORS = [
+  '#f97316','#ef4444','#f59e0b','#22c55e','#10b981','#14b8a6',
+  '#3b82f6','#6366f1','#8b5cf6','#ec4899','#f43f5e','#0ea5e9',
+  '#84cc16','#06b6d4','#d946ef','#64748b','#fb923c','#a78bfa'
+];
+
+let campaigns = [];
+let zoom = 'quarter';
+let offset = 0;
+let activeBrand = 'all';
+
+let editingId = null;
+let modalBrand = 'ls';
+let modalColor = BRANDS.ls.colors[0];
+
+let calDrag = null;
+let tooltipTimer = null;
+
+/* ═══════════════════════════════════════════
+   LOGIN / WORKSPACE
+═══════════════════════════════════════════ */
+function enterApp(brand) {
+  activeBrand = brand;
+  document.getElementById('loginScreen').classList.add('hidden');
+  sessionStorage.setItem('calBrand', brand);
+  renderCalendar();
+  updateStats();
+}
+
+function switchWorkspace() {
+  sessionStorage.removeItem('calBrand');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+
+/* ═══════════════════════════════════════════
+   FIREBASE SYNC
+═══════════════════════════════════════════ */
+window._onData = function() {
+  campaigns = window._campaigns || [];
+  renderCalendar();
+  updateStats();
+};
+
+function save() {
+  window._campaigns = campaigns;
+  if (window._saveCampaigns) window._saveCampaigns(campaigns);
+}
+
+/* ═══════════════════════════════════════════
+   THEME
+═══════════════════════════════════════════ */
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? 'Dark' : 'Light';
+  localStorage.setItem('calTheme', next);
+}
+
+(function() {
+  const t = localStorage.getItem('calTheme') || 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? 'Dark' : 'Light';
+})();
+
+/* ═══════════════════════════════════════════
+   TODAY
+═══════════════════════════════════════════ */
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const TODAY_STR = fmtDate(TODAY);
+
+(function() {
+  const el = document.getElementById('todayLabel');
+  el.textContent = TODAY.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+})();
+
+/* ═══════════════════════════════════════════
+   DATE HELPERS
+═══════════════════════════════════════════ */
+function fmtDate(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function parseDate(s) {
+  const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d);
+}
+
+function diffDays(a, b) {
+  return Math.round((b-a)/(86400000));
+}
+
+function addDays(d, n) {
+  const r = new Date(d); r.setDate(r.getDate()+n); return r;
+}
+
+function fmtShort(d) {
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+}
+
+/* ═══════════════════════════════════════════
+   PERIOD CALCULATION
+═══════════════════════════════════════════ */
+function getPeriod() {
+  if (zoom === 'year') {
+    return { start: new Date(2026,0,1), end: new Date(2026,11,31), label:'Full Year 2026' };
+  }
+  if (zoom === 'quarter') {
+    const q = Math.max(0, Math.min(3, offset));
+    const ms = q*3;
+    const start = new Date(2026, ms, 1);
+    const end   = new Date(2026, ms+3, 0);
+    const qNames = ['Q1 · Jan–Mar','Q2 · Apr–Jun','Q3 · Jul–Sep','Q4 · Oct–Dec'];
+    return { start, end, label: qNames[q]+' 2026' };
+  }
+  if (zoom === 'month') {
+    const m = ((offset%12)+12)%12;
+    const start = new Date(2026, m, 1);
+    const end   = new Date(2026, m+1, 0);
+    return { start, end, label: start.toLocaleDateString('en-US',{month:'long',year:'numeric'}) };
+  }
+  if (zoom === 'week') {
+    // Week 0 starts Jan 5 2026 (Mon)
+    const anchor = new Date(2026, 0, 5);
+    const start = addDays(anchor, offset*7);
+    const end   = addDays(start, 6);
+    return {
+      start, end,
+      label: fmtShort(start)+' – '+end.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+    };
+  }
+}
+
+function setZoom(z) {
+  zoom = z;
+  if (z==='year') offset=0;
+  else if (z==='quarter') offset = TODAY.getFullYear()===2026 ? Math.floor(TODAY.getMonth()/3) : 0;
+  else if (z==='month')   offset = TODAY.getFullYear()===2026 ? TODAY.getMonth() : 0;
+  else if (z==='week')    offset = 0;
+  document.querySelectorAll('.zoom-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase()===z));
+  renderCalendar();
+}
+
+function calNav(dir) {
+  if (zoom==='year') return;
+  if (zoom==='quarter') offset = Math.max(0, Math.min(3, offset+dir));
+  else offset += dir;
+  renderCalendar();
+}
+
+function calGoToday() {
+  if (zoom==='quarter') offset = TODAY.getFullYear()===2026 ? Math.floor(TODAY.getMonth()/3) : 0;
+  else if (zoom==='month')   offset = TODAY.getFullYear()===2026 ? TODAY.getMonth() : 0;
+  else if (zoom==='week')    offset = 0;
+  renderCalendar();
+  // Scroll today into view
+  setTimeout(() => {
+    const tl = document.querySelector('.today-line');
+    if (tl) tl.scrollIntoView({ behavior:'smooth', block:'center', inline:'center' });
+  }, 100);
+}
+
+/* ═══════════════════════════════════════════
+   COL WIDTH BY ZOOM
+═══════════════════════════════════════════ */
+function colW() {
+  if (zoom==='year') return 14;
+  if (zoom==='quarter') return 30;
+  if (zoom==='month') return 38;
+  if (zoom==='week') return 100;
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function renderCalendar() {
+  const { start, end, label } = getPeriod();
+  document.getElementById('periodLabel').textContent = label;
+
+  const totalDays = diffDays(start, end) + 1;
+  const CW = colW();
+  const totalW = totalDays * CW;
+
+  // ── Month row ──────────────────────────────
+  const monthsRow = document.getElementById('calMonths');
+  monthsRow.innerHTML = ''; monthsRow.style.width = totalW+'px';
+
+  let mStart = 0;
+  while (mStart < totalDays) {
+    const d = addDays(start, mStart);
+    const endOfMonth = new Date(d.getFullYear(), d.getMonth()+1, 0);
+    const daysInPeriod = Math.min(diffDays(d, endOfMonth)+1, totalDays-mStart);
+    const cell = document.createElement('div');
+    cell.className = 'cal-month-cell';
+    const isCurrentMonth = d.getMonth() === TODAY.getMonth() && d.getFullYear() === TODAY.getFullYear();
+    if (isCurrentMonth) cell.classList.add('current-month');
+    cell.style.width = (daysInPeriod*CW)+'px';
+    cell.textContent = zoom === 'year'
+      ? d.toLocaleDateString('en-US',{month:'short'})
+      : d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    monthsRow.appendChild(cell);
+    mStart += daysInPeriod;
+  }
+
+  // ── Days row ───────────────────────────────
+  const daysRow = document.getElementById('calDays');
+  daysRow.innerHTML = ''; daysRow.style.width = totalW+'px';
+  daysRow.style.display = zoom==='year' ? 'none' : 'flex';
+
+  for (let i=0; i<totalDays; i++) {
+    const d = addDays(start, i);
+    const ds = fmtDate(d);
+    const dow = d.getDay();
+    const cell = document.createElement('div');
+    cell.className = 'cal-day-cell';
+    cell.style.width = CW+'px';
+    if (dow===0||dow===6) cell.classList.add('weekend');
+    if (ds===TODAY_STR) cell.classList.add('today-day');
+    if (zoom==='week') {
+      const dn = d.toLocaleDateString('en-US',{weekday:'short'});
+      cell.innerHTML = `<div style="opacity:0.6;font-size:0.6rem">${dn}</div><div style="font-size:0.85rem;font-weight:700">${d.getDate()}</div>`;
+    } else if (zoom==='month') {
+      cell.textContent = d.getDate();
+    } else {
+      cell.textContent = d.getDate();
+    }
+    daysRow.appendChild(cell);
+  }
+
+  // ── Body ────────────────────────────────────
+  const body = document.getElementById('calBody');
+  body.innerHTML = '';
+
+  const LANE_H = 38, LANE_GAP = 5, SECTION_PAD = 8;
+
+  const brandsToShow = activeBrand === 'all' ? ['ls','rp'] : [activeBrand];
+  brandsToShow.forEach(brand => {
+    const bCamps = campaigns.filter(c => c.brand===brand);
+    const visible = bCamps.filter(c => {
+      const cs = parseDate(c.start), ce = parseDate(c.end);
+      return cs <= end && ce >= start;
+    });
+
+    // Lane assignment
+    const lanes = [];
+    const laneOf = {};
+    visible.forEach(c => {
+      let placed = false;
+      for (let l=0; l<lanes.length; l++) {
+        const fits = lanes[l].every(ec => {
+          return parseDate(ec.end) < parseDate(c.start) || parseDate(c.end) < parseDate(ec.start);
+        });
+        if (fits) { lanes[l].push(c); laneOf[c.id]=l; placed=true; break; }
+      }
+      if (!placed) { lanes.push([c]); laneOf[c.id]=lanes.length-1; }
+    });
+
+    const numLanes = Math.max(lanes.length, 1);
+    const sectionH = SECTION_PAD + numLanes*(LANE_H+LANE_GAP) + SECTION_PAD;
+
+    const section = document.createElement('div');
+    section.className = `brand-section ${brand}`;
+
+    // Section header
+    const hdr = document.createElement('div');
+    hdr.className = 'brand-section-header';
+    // hdr is full viewport width (sticky), no explicit width needed
+    const b = BRANDS[brand];
+    hdr.innerHTML = `
+      <div class="brand-section-icon">${b.icon}</div>
+      <div class="brand-section-name">${b.name}</div>
+      <div class="brand-section-count">${visible.length} campaign${visible.length!==1?'s':''} in view</div>
+      <button class="brand-section-add" onclick="openModal(null,'${brand}')">＋ Add</button>`;
+    section.appendChild(hdr);
+
+    // Lanes wrap — this is the scroll viewport (overflow-x:auto)
+    const wrap = document.createElement('div');
+    wrap.className = 'cal-lanes-wrap';
+
+    // Inner wide div that holds the actual content
+    const wrapInner = document.createElement('div');
+    wrapInner.style.width = totalW+'px';
+    wrapInner.style.position = 'relative';
+
+    const bgCols = document.createElement('div');
+    bgCols.className = 'cal-bg-cols';
+
+    // Weekend shading
+    for (let i=0; i<totalDays; i++) {
+      const d = addDays(start, i);
+      if (d.getDay()===0||d.getDay()===6) {
+        const sh = document.createElement('div');
+        sh.style.cssText = `position:absolute;left:${i*CW}px;top:0;bottom:0;width:${CW}px;background:rgba(255,255,255,0.02);`;
+        bgCols.appendChild(sh);
+      }
+    }
+
+    // Today line
+    const todayOff = diffDays(start, TODAY);
+    if (todayOff>=0 && todayOff<totalDays) {
+      const tl = document.createElement('div');
+      tl.className = 'today-line';
+      tl.style.left = (todayOff*CW + CW/2)+'px';
+      bgCols.appendChild(tl);
+    }
+
+    const lanesEl = document.createElement('div');
+    lanesEl.className = 'cal-lanes';
+    lanesEl.style.height = sectionH+'px';
+    lanesEl.dataset.brand = brand;
+
+    // Empty hint
+    if (visible.length === 0) {
+      const hint = document.createElement('div');
+      hint.className = 'empty-hint';
+      hint.textContent = `No campaigns for ${b.name} in this period. Click "+ Add" to get started.`;
+      lanesEl.appendChild(hint);
+    }
+
+    // Render campaigns
+    visible.forEach(c => {
+      const cs = new Date(Math.max(parseDate(c.start), start));
+      const ce = new Date(Math.min(parseDate(c.end), end));
+      const leftPx = diffDays(start, cs) * CW;
+      const widthPx = (diffDays(cs, ce)+1) * CW;
+      const lane = laneOf[c.id];
+      const topPx = SECTION_PAD + lane*(LANE_H+LANE_GAP);
+
+      const bar = document.createElement('div');
+      bar.className = 'campaign-bar';
+      bar.dataset.id = c.id;
+      bar.style.cssText = `left:${leftPx}px;top:${topPx}px;width:${widthPx}px;height:${LANE_H}px;`;
+
+      const durDays = diffDays(parseDate(c.start), parseDate(c.end))+1;
+      const contrastColor = getContrast(c.color);
+
+      bar.innerHTML = `
+        <div class="resize-handle left" data-id="${c.id}" data-side="l"></div>
+        <div class="campaign-inner" style="background:${c.color}20;border:1.5px solid ${c.color}60;">
+          <div class="campaign-label" style="color:${c.color}">${c.name}</div>
+          ${zoom!=='year' && widthPx>80 ? `<div class="campaign-duration" style="color:${c.color}">${durDays}d</div>` : ''}
+          <div class="campaign-bar-actions">
+            <button class="campaign-bar-action" style="color:${c.color}" onclick="openModal('${c.id}',null);event.stopPropagation();" title="Edit">✎</button>
+          </div>
+        </div>
+        <div class="resize-handle right" data-id="${c.id}" data-side="r"></div>`;
+
+      // Tooltip
+      bar.addEventListener('mouseenter', e => showTooltip(e, c));
+      bar.addEventListener('mouseleave', hideTooltip);
+      bar.addEventListener('mousemove', e => moveTooltip(e));
+
+      // Drag (move)
+      bar.addEventListener('pointerdown', e => {
+        if (e.target.classList.contains('resize-handle') || e.target.closest('.campaign-bar-action')) return;
+        startMoveDrag(e, c.id, CW, start, totalDays);
+      });
+
+      lanesEl.appendChild(bar);
+    });
+
+    wrapInner.appendChild(bgCols);
+    wrapInner.appendChild(lanesEl);
+    wrap.appendChild(wrapInner);
+    section.appendChild(wrap);
+    body.appendChild(section);
+
+    // Resize handles
+    lanesEl.querySelectorAll('.resize-handle').forEach(h => {
+      h.addEventListener('pointerdown', e => {
+        e.stopPropagation();
+        startResizeDrag(e, e.currentTarget.dataset.id, e.currentTarget.dataset.side, CW, start, totalDays);
+      });
+    });
+  });
+
+  // Sync horizontal scroll across all scroll containers
+  requestAnimationFrame(() => syncScrollSetup());
+}
+
+function syncScrollSetup() {
+  const scrollers = [
+    document.getElementById('calHeaderArea'),
+    ...document.querySelectorAll('.cal-lanes-wrap')
+  ].filter(Boolean);
+
+  let syncing = false;
+  scrollers.forEach(el => {
+    el.addEventListener('scroll', () => {
+      if (syncing) return;
+      syncing = true;
+      scrollers.forEach(other => {
+        if (other !== el) other.scrollLeft = el.scrollLeft;
+      });
+      syncing = false;
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════
+   DRAG – MOVE
+═══════════════════════════════════════════ */
+function startMoveDrag(e, cid, CW, start, totalDays) {
+  e.preventDefault(); e.stopPropagation();
+  const bar = e.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  const camp = campaigns.find(c=>c.id===cid); if (!camp) return;
+  const dur = diffDays(parseDate(camp.start), parseDate(camp.end));
+  const offsetX = e.clientX - rect.left;
+
+  // Ghost
+  const ghost = bar.cloneNode(true);
+  ghost.className = 'drag-ghost-bar';
+  ghost.style.cssText += `width:${rect.width}px;height:${rect.height}px;left:${rect.left}px;top:${rect.top}px;z-index:9999;position:fixed;pointer-events:none;`;
+  document.body.appendChild(ghost);
+  bar.style.opacity = '0.25';
+
+  calDrag = { type:'move', cid, bar, ghost, CW, start, totalDays, dur, offsetX, pending:null };
+
+  document.addEventListener('pointermove', onPointerMove, {passive:false});
+  document.addEventListener('pointerup', onPointerUp);
+  document.addEventListener('pointercancel', onPointerUp);
+}
+
+/* ═══════════════════════════════════════════
+   DRAG – RESIZE
+═══════════════════════════════════════════ */
+function startResizeDrag(e, cid, side, CW, start, totalDays) {
+  e.preventDefault();
+  const camp = campaigns.find(c=>c.id===cid); if (!camp) return;
+  calDrag = { type:'resize', cid, side, CW, start, totalDays, pending:null, ghost:null, bar:null };
+
+  document.addEventListener('pointermove', onPointerMove, {passive:false});
+  document.addEventListener('pointerup', onPointerUp);
+  document.addEventListener('pointercancel', onPointerUp);
+}
+
+/* ═══════════════════════════════════════════
+   POINTER MOVE / UP
+═══════════════════════════════════════════ */
+function onPointerMove(e) {
+  if (!calDrag) return; e.preventDefault();
+  const { type, ghost, CW, start, totalDays, dur, offsetX } = calDrag;
+
+  // Get day index under cursor relative to calendar grid, accounting for horizontal scroll
+  const hoveredWrap = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cal-lanes-wrap');
+  const refEl = hoveredWrap ? hoveredWrap.firstElementChild : document.querySelector('.cal-lanes-wrap')?.firstElementChild;
+  const scrollLeft = hoveredWrap ? hoveredWrap.scrollLeft : (document.querySelector('.cal-lanes-wrap')?.scrollLeft || 0);
+  const calRect = refEl ? refEl.getBoundingClientRect() : document.getElementById('calInner').getBoundingClientRect();
+  const relX = e.clientX - calRect.left + scrollLeft;
+  const dayIdx = Math.round(relX / CW);
+
+  if (type === 'move') {
+    if (ghost) {
+      ghost.style.left = (e.clientX - offsetX)+'px';
+      ghost.style.top  = (e.clientY - 19)+'px';
+    }
+    const newStart = Math.max(0, Math.min(totalDays-dur-1, dayIdx - Math.floor(offsetX/CW)));
+    const d = addDays(start, newStart);
+    calDrag.pending = { start: fmtDate(d), end: fmtDate(addDays(d, dur)) };
+  }
+
+  if (type === 'resize') {
+    const d = addDays(start, Math.max(0, Math.min(totalDays-1, dayIdx)));
+    const ds = fmtDate(d);
+    calDrag.pending = { side: calDrag.side, date: ds };
+  }
+}
+
+function onPointerUp() {
+  if (!calDrag) return;
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerup', onPointerUp);
+  document.removeEventListener('pointercancel', onPointerUp);
+
+  const { type, cid, ghost, bar, pending } = calDrag; calDrag=null;
+  if (ghost) ghost.remove();
+  if (bar) bar.style.opacity='';
+
+  if (!pending) { renderCalendar(); return; }
+
+  const camp = campaigns.find(c=>c.id===cid); if (!camp) return;
+
+  if (type==='move') {
+    camp.start = pending.start; camp.end = pending.end;
+  }
+  if (type==='resize') {
+    if (pending.side==='l' && pending.date <= camp.end) camp.start = pending.date;
+    if (pending.side==='r' && pending.date >= camp.start) camp.end = pending.date;
+  }
+
+  save(); renderCalendar(); updateStats();
+}
+
+/* ═══════════════════════════════════════════
+   TOOLTIP
+═══════════════════════════════════════════ */
+function showTooltip(e, c) {
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    const tt = document.getElementById('tooltip');
+    const dur = diffDays(parseDate(c.start), parseDate(c.end))+1;
+    tt.innerHTML = `
+      <div class="cal-tooltip-name">${c.name}</div>
+      <div class="cal-tooltip-dates">${fmtShort(parseDate(c.start))} → ${fmtShort(parseDate(c.end))} · ${dur} day${dur!==1?'s':''}</div>
+      ${c.type?`<div class="cal-tooltip-type">${c.type}</div>`:''}
+      ${c.notes?`<div class="cal-tooltip-type" style="margin-top:0.25rem;opacity:0.8">${c.notes}</div>`:''}`;
+    tt.style.display = 'block';
+    moveTooltip(e);
+  }, 300);
+}
+
+function hideTooltip() {
+  clearTimeout(tooltipTimer);
+  document.getElementById('tooltip').style.display='none';
+}
+
+function moveTooltip(e) {
+  const tt = document.getElementById('tooltip');
+  if (tt.style.display==='none') return;
+  tt.style.left = (e.clientX+14)+'px';
+  tt.style.top  = (e.clientY-8)+'px';
+}
+
+/* ═══════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════ */
+function updateStats() {
+  document.getElementById('lsCount').textContent = campaigns.filter(c=>c.brand==='ls').length;
+  document.getElementById('rpCount').textContent = campaigns.filter(c=>c.brand==='rp').length;
+  // Show/hide brand pills in legend based on active filter
+  const lsPill = document.querySelector('.brand-pill.ls');
+  const rpPill = document.querySelector('.brand-pill.rp');
+  if (lsPill) lsPill.style.display = (activeBrand==='rp') ? 'none' : '';
+  if (rpPill) rpPill.style.display = (activeBrand==='ls') ? 'none' : '';
+}
+
+/* ═══════════════════════════════════════════
+   CONTRAST COLOR
+═══════════════════════════════════════════ */
+function getContrast(hex) {
+  if (!hex||hex.length<7) return '#ffffff';
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return (r*299+g*587+b*114)/1000>128?'#1a1f2e':'#ffffff';
+}
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+function openModal(id, brand) {
+  editingId = id;
+  const camp = id ? campaigns.find(c=>c.id===id) : null;
+
+  // Brand
+  modalBrand = camp ? camp.brand : (brand || 'ls');
+  document.querySelectorAll('.brand-tab').forEach(b => {
+    b.classList.toggle('active', b.classList.contains(modalBrand));
+  });
+
+  // Title
+  document.getElementById('modalTitleText').textContent = camp ? 'Edit Campaign' : 'New Campaign';
+  const btag = document.getElementById('modalBrandTag');
+  const bInfo = BRANDS[modalBrand];
+  btag.textContent = bInfo.name;
+  btag.style.cssText = `background:${bInfo.primary}18;color:${bInfo.primary};border:1px solid ${bInfo.primary}44;`;
+
+  // Fields
+  document.getElementById('mName').value = camp ? camp.name : '';
+  document.getElementById('mStart').value = camp ? camp.start : '2026-01-01';
+  document.getElementById('mEnd').value   = camp ? camp.end   : '2026-01-07';
+  document.getElementById('mNotes').value = camp ? (camp.notes||'') : '';
+
+
+
+  // Color
+  modalColor = camp ? camp.color : bInfo.colors[0];
+  buildColorPalette();
+
+  // Delete btn
+  document.getElementById('deleteBtn').style.display = camp ? '' : 'none';
+
+  document.getElementById('modalOverlay').style.display = '';
+  setTimeout(() => document.getElementById('mName').focus(), 50);
+}
+
+function closeModal() { document.getElementById('modalOverlay').style.display='none'; editingId=null; }
+
+function handleOverlayClick(e) { if (e.target===e.currentTarget) closeModal(); }
+
+function selectBrandTab(brand, btn) {
+  modalBrand = brand;
+  document.querySelectorAll('.brand-tab').forEach(b => b.classList.toggle('active', b.classList.contains(brand)));
+  const bInfo = BRANDS[brand];
+  const btag = document.getElementById('modalBrandTag');
+  btag.textContent = bInfo.name;
+  btag.style.cssText = `background:${bInfo.primary}18;color:${bInfo.primary};border:1px solid ${bInfo.primary}44;`;
+  modalColor = bInfo.colors[0];
+  buildColorPalette();
+}
+
+
+
+function buildColorPalette() {
+  const palette = document.getElementById('colorPalette');
+  palette.innerHTML = '';
+  SHARED_COLORS.forEach(c => {
+    const sw = document.createElement('div');
+    sw.className = 'color-swatch' + (c===modalColor?' selected':'');
+    sw.style.background = c;
+    sw.onclick = () => {
+      modalColor = c;
+      palette.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('selected'));
+      sw.classList.add('selected');
+    };
+    palette.appendChild(sw);
+  });
+}
+
+function saveCampaign() {
+  const name  = document.getElementById('mName').value.trim();
+  const start = document.getElementById('mStart').value;
+  const end   = document.getElementById('mEnd').value;
+  if (!name||!start||!end) { alert('Please fill in name and dates.'); return; }
+  if (start>end) { alert('Start date must be before or equal to end date.'); return; }
+
+  if (editingId) {
+    const idx = campaigns.findIndex(c=>c.id===editingId);
+    if (idx>=0) campaigns[idx] = { ...campaigns[idx], name, start, end, color:modalColor, notes:document.getElementById('mNotes').value.trim(), brand:modalBrand };
+  } else {
+    campaigns.push({ id:'c'+Date.now(), name, start, end, color:modalColor, notes:document.getElementById('mNotes').value.trim(), brand:modalBrand });
+  }
+
+  save(); closeModal(); renderCalendar(); updateStats();
+}
+
+function deleteCampaign() {
+  if (!editingId) return;
+  if (!confirm('Delete this campaign?')) return;
+  campaigns = campaigns.filter(c=>c.id!==editingId);
+  save(); closeModal(); renderCalendar(); updateStats();
+}
+
+/* ═══════════════════════════════════════════
+   KEYBOARD SHORTCUTS
+═══════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') closeModal();
+  if (document.getElementById('modalOverlay').style.display!=='none') return;
+  if (e.key==='ArrowLeft')  { calNav(-1); }
+  if (e.key==='ArrowRight') { calNav(1); }
+  if (e.key==='1') setZoom('year');
+  if (e.key==='2') setZoom('quarter');
+  if (e.key==='3') setZoom('month');
+  if (e.key==='4') setZoom('week');
+  if (e.key==='t'||e.key==='T') calGoToday();
+});
+
+// Close modal on Enter inside name field
+document.getElementById('mName').addEventListener('keydown', e => { if(e.key==='Enter') saveCampaign(); });
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+(function() {
+  const savedBrand = sessionStorage.getItem('calBrand');
+  if (savedBrand) {
+    // Auto-enter if session exists (don't call enterApp since Firebase hasn't loaded yet)
+    activeBrand = savedBrand;
+    document.getElementById('loginScreen').classList.add('hidden');
+  }
+  setZoom('quarter');
+})();
+</script>
+</body>
+</html>
